@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin@123
+      POSTGRES_DB: fitness_user_db
+    ports:
+      - "5432:5432"
+  mongodb:
+    image: mongo:7
+    container_name: mongo_db
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongo
+      MONGO_INITDB_ROOT_PASSWORD: admin@123
+      MONGO_INITDB_DATABASE: fitness_activity_db
